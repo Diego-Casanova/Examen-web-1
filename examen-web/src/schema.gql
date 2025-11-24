@@ -1,0 +1,51 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type PrestamoGraphQL {
+  capital: Float!
+  descripcion: String!
+  id: Int!
+  mesesPlazo: Int!
+  montoTotal: Float!
+  pagoMensual: Float!
+  tasa: Float!
+  totalIntereses: Float!
+  usuarioId: Int!
+}
+
+type Query {
+  """
+  Obtiene todos los préstamos con análisis detallado y datos transformados
+  """
+  prestamosAnalizados: [PrestamoGraphQL!]!
+
+  """
+  Obtiene un resumen financiero completo de un usuario con análisis de balance
+  """
+  resumenFinanciero(usuarioId: Int!): ResumenFinanciero!
+
+  """Obtiene todos los usuarios con información de fondos agregada"""
+  usuariosConFondos: [UsuarioGraphQL!]!
+}
+
+type ResumenFinanciero {
+  balanceNeto: Float!
+  cantidadPrestamos: Int!
+  estadoFinanciero: String!
+  nombreUsuario: String!
+  totalAPagar: Float!
+  totalFondosDisponibles: Float!
+  totalPrestamos: Float!
+  usuarioId: Int!
+}
+
+type UsuarioGraphQL {
+  correoElectronico: String!
+  id: Int!
+  identificacion: String!
+  montoTotalFondos: Float!
+  nombreCompleto: String!
+  numeroTelefonico: String!
+  totalFondos: Int!
+}
